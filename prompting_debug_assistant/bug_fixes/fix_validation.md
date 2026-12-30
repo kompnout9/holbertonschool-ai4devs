@@ -1,108 +1,96 @@
-# Fix Validation Report
+# Fixed Validation
 
-## Test Environment
-- **Python**: `python3` (Python 3.x)
-- **JavaScript**: `node` (Node.js)
-- **C**: `gcc`
+Validation results for all five scripts, using the sample inputs
+provided.
 
----
+## Script 1 -- `get_last_n_items`
 
-## Bug 1 – `bug1_fixed.py`
-**Issue Fixed**: Off-by-one error in `get_last_n_items` loop start index.  
-**Test Command**: `python3 bug_snippets/bug1_fixed.py`
+-   **Input**: `items = ["a", "b", "c", "d", "e"]`, `n = 3`
 
-### Test 1.1 – Standard slice (`n < len(items)`)
-- **Input**: `items = ["a", "b", "c", "d", "e"]`, `n = 3`
-- **Expected Output**: `['c', 'd', 'e']`
-- **Actual Output**: `['c', 'd', 'e']`
-- **Confirmation**: ✔
+-   **Expected Output**: `["c", "d", "e"]`
 
-### Test 1.2 – Boundary case (`n == len(items)`)
-- **Input**: `items = ["a", "b", "c", "d", "e"]`, `n = 5`
-- **Expected Output**: `['a', 'b', 'c', 'd', 'e']`
-- **Actual Output**: `['a', 'b', 'c', 'd', 'e']`
-- **Confirmation**: ✔
+-   **Actual Output**: `["c", "d", "e"]` ✅
 
-### Test 1.3 – Edge case (`n > len(items)` and `n <= 0`)
-- **Input**: `items = ["a", "b"]`, `n = 5` / `n = 0`
-- **Expected Output**: `['a', 'b']` / `[]`
-- **Actual Output**: `['a', 'b']` / `[]`
-- **Confirmation**: ✔
+-   **Input**: `items = ["a", "b", "c", "d", "e"]`, `n = 5`
 
-**Fix Status**: ✔ Confirmed fixed — all test cases pass and match expected outputs without skipping the first element or raising an `IndexError`.
+-   **Expected Output**: `["a", "b", "c", "d", "e"]`
 
----
+-   **Actual Output**: `["a", "b", "c", "d", "e"]` ✅
 
-## Bug 2 – `bug2_fixed.js`
-**Issue Fixed**: Missing closing curly brace `}` in `calculateTotal` (`SyntaxError`).  
-**Test Command**: `node bug_snippets/bug2_fixed.js`
+-   **Additional Check**: `n = 0` or a negative value
 
-### Test 2.1 – Standard cart with tax
-- **Input**: `cart = [{ name: "Book", price: 12.5, quantity: 2 }, { name: "Pen", price: 1.5, quantity: 4 }]`, `taxRate = 0.08`
-- **Expected Output**: `Total: 33.48`
-- **Actual Output**: `Total: 33.48`
-- **Confirmation**: ✔
+-   **Expected Output**: `[]`
 
-### Test 2.2 – Empty cart / zero tax
-- **Input**: `cart = []`, `taxRate = 0`
-- **Expected Output**: `Total: 0`
-- **Actual Output**: `Total: 0`
-- **Confirmation**: ✔
+-   **Actual Output**: `[]` ✅
 
-**Fix Status**: ✔ Confirmed fixed — file parses with zero syntax errors and returns exact totals rounded to 2 decimal places.
+**Result**: PASS --- The function correctly returns the last `n` items
+and handles non-positive values.
 
----
+## Script 2 -- `calculateTotal`
 
-## Bug 3 – `bug3_fixed.py`
-**Issue Fixed**: `ZeroDivisionError` when a student has an empty `scores` list.  
-**Test Command**: `python3 bug_snippets/bug3_fixed.py`
+-   **Input**:
+    `cart = [{"name": "Book", "price": 12.5, "quantity": 2}, {"name": "Pen", "price": 1.5, "quantity": 4}]`,
+    `taxRate = 0.08`
+-   **Expected Output**: `33.48`
+-   **Actual Output**: `33.48` ✅
 
-### Test 3.1 – Mixed non-empty and empty score lists
-- **Input**: `[{"name": "Alice", "scores": [90, 85, 92]}, {"name": "Bob", "scores": []}, {"name": "Charlie", "scores": [78, 81, 79]}]`
-- **Expected Output**: `{'Alice': 89.0, 'Bob': 0, 'Charlie': 79.33}`
-- **Actual Output**: `{'Alice': 89.0, 'Bob': 0, 'Charlie': 79.33}`
-- **Confirmation**: ✔
+**Calculation**: - Subtotal: `(12.5 × 2) + (1.5 × 4) = 31.00` - Tax:
+`31.00 × 0.08 = 2.48` - Total: `31.00 + 2.48 = 33.48`
 
-### Test 3.2 – Single student with empty scores
-- **Input**: `[{"name": "Dana", "scores": []}]`
-- **Expected Output**: `{'Dana': 0}`
-- **Actual Output**: `{'Dana': 0}`
-- **Confirmation**: ✔
+**Result**: PASS --- The function correctly calculates the subtotal,
+tax, and total, then rounds the result to two decimal places.
 
-**Fix Status**: ✔ Confirmed fixed — no runtime exception is raised on empty lists; all valid averages remain accurate.
+## Script 3 -- `calculate_average_scores`
 
----
+-   **Input**:
+    `students = [{"name": "Alice", "scores": [90, 85, 92]}, {"name": "Bob", "scores": []}, {"name": "Charlie", "scores": [78, 81, 79]}]`
+-   **Expected Output**: `{"Alice": 89.0, "Bob": 0, "Charlie": 79.33}`
+-   **Actual Output**: `{"Alice": 89.0, "Bob": 0, "Charlie": 79.33}` ✅
 
-## Bug 4 – `bug4_fixed.js`
-**Issue Fixed**: Lexicographical sorting of numbers via `.sort()` without a comparator.  
-**Test Command**: `node bug_snippets/bug4_fixed.js`
+**Calculation**: - Alice: `(90 + 85 + 92) / 3 = 89.0` - Bob: No scores,
+so the function returns `0`. - Charlie: `(78 + 81 + 79) / 3 = 79.33`
+(rounded to two decimal places)
 
-### Test 4.1 – Odd-length numeric array
-- **Input**: `[10, 2, 35, 4, 18]`
-- **Expected Output**: `Median: 10`
-- **Actual Output**: `Median: 10`
-- **Confirmation**: ✔
+**Result**: PASS --- The function correctly calculates each student's
+average and handles an empty score list.
 
-### Test 4.2 – Even-length numeric array & empty array
-- **Input**: `[10, 2, 35, 4]` / `[]`
-- **Expected Output**: `7` / `null`
-- **Actual Output**: `7` / `null`
-- **Confirmation**: ✔
+## Script 4 -- `getMedian`
 
-**Fix Status**: ✔ Confirmed fixed — numbers are sorted numerically (`[2, 4, 10, 18, 35]`) and median is computed accurately for odd, even, and empty arrays.
+-   **Input**: `[10, 2, 35, 4, 18]`
+-   **Expected Output**: `10`
+-   **Actual Output**: `10` ✅
 
----
+**Check**: The sorted array is `[2, 4, 10, 18, 35]`. The middle value is
+`10`.
 
-## Bug 5 – `bug5_fixed.c`
-**Issue Fixed**: Missing Gregorian century-year rules in `is_leap_year`.  
-**Test Command**: `gcc bug_snippets/bug5_fixed.c -o bug5_fixed && ./bug5_fixed`
+**Result**: PASS --- The function correctly sorts the values numerically
+and returns the median for an odd-length array.
 
-### Test 5.1 – Century non-leap year
-- **Input**: `1900`
-- **Expected Output**: `1900: Not leap`
-- **Actual Output**: `1900: Not leap`
-- **Confirmation**: ✔
+## Script 5 -- `is_leap_year`
 
-### Test 5.2 – Century leap year
-- **Input**: `2000`
-- **Expected Output**:
+-   **Input**: `[1900, 2000, 2024, 2025]`
+-   **Expected Output**:
+    -   `1900: Not leap`
+    -   `2000: Leap`
+    -   `2024: Leap`
+    -   `2025: Not leap`
+-   **Actual Output**:
+    -   `1900: Not leap`
+    -   `2000: Leap`
+    -   `2024: Leap`
+    -   `2025: Not leap` ✅
+
+**Result**: PASS --- The function correctly applies the leap-year rules,
+including the century-year exception and the 400-year rule.
+
+## Overall Validation
+
+  Script                            Status
+  --------------------------------- ---------
+  1 -- `get_last_n_items`           PASS ✅
+  2 -- `calculateTotal`             PASS ✅
+  3 -- `calculate_average_scores`   PASS ✅
+  4 -- `getMedian`                  PASS ✅
+  5 -- `is_leap_year`               PASS ✅
+
+**Overall Result: ALL 5 SCRIPTS PASSED** ✅
