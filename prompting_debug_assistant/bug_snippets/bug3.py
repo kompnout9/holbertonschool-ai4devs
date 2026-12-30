@@ -1,14 +1,19 @@
-def get_average_score(students):
-    total = 0
-    count = 0
-
+def calculate_average_scores(students):
+    """Return a dictionary mapping each student's name to their average score."""
+    averages = {}
     for student in students:
-        score = student["score"]
-        total += score
-        count += 1
+        name = student["name"]
+        scores = student["scores"]
+        # Bug: ZeroDivisionError when a student has an empty scores list
+        avg = sum(scores) / len(scores)
+        averages[name] = round(avg, 2)
+    return averages
 
-    return total / count
 
-
-group = []
-print("Average:", get_average_score(group))
+if __name__ == "__main__":
+    data = [
+        {"name": "Alice", "scores": [90, 85, 92]},
+        {"name": "Bob", "scores": []},
+        {"name": "Charlie", "scores": [78, 81, 79]}
+    ]
+    print(calculate_average_scores(data))
