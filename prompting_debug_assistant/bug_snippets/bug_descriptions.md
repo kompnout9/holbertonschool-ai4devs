@@ -1,24 +1,24 @@
 ## Bug 1 – bug1.py
-**Intended Behavior**: Calculate the final price after applying a percentage discount.
-**Issue Type**: Syntax error.
-**Notes**: Missing colon (`:`) at the end of the `if discount_percent > 100` statement causes a `SyntaxError`.
+**Intended Behavior**: Return the last `n` items of a list.  
+**Issue Type**: Off-by-one error.  
+**Notes**: The loop starts at `start_index + 1` instead of `start_index`, dropping the first element of the slice and failing when `n == len(items)`.
 
 ## Bug 2 – bug2.js
-**Intended Behavior**: Return the maximum value from an array of numbers (including negative numbers).
-**Issue Type**: Logical error.
-**Notes**: `max` is initialized to `0`, so when all numbers in the array are negative, the function incorrectly returns `0` instead of `-3`.
+**Intended Behavior**: Calculate and print the total price of items in a shopping cart including tax.  
+**Issue Type**: Syntax error.  
+**Notes**: The `calculateTotal` function is missing its closing curly brace `}`.
 
 ## Bug 3 – bug3.py
-**Intended Behavior**: Compute the average score from a list of student dictionaries.
-**Issue Type**: Runtime exception.
-**Notes**: Raises a `ZeroDivisionError` when passed an empty list because `count` remains `0` at division time.
+**Intended Behavior**: Compute the average score for each student in a list of dictionaries.  
+**Issue Type**: Runtime exception.  
+**Notes**: Raises a `ZeroDivisionError` when a student has an empty `scores` list (e.g., `"Bob"`).
 
-## Bug 4 – bug4.c
-**Intended Behavior**: Sum all 5 elements of an integer array and print the total.
-**Issue Type**: Off-by-one error.
-**Notes**: The loop condition `i <= 5` accesses `scores[5]`, which is out of bounds for an array of size 5 (valid indices are `0` to `4`).
+## Bug 4 – bug4.js
+**Intended Behavior**: Sort an array of numbers in ascending order and return the median value.  
+**Issue Type**: Misuse of data types or libraries.  
+**Notes**: Calling `.sort()` without a numeric comparator sorts numbers lexicographically as strings (`[10, 18, 2, 35, 4]`), producing the wrong median.
 
-## Bug 5 – bug5.js
-**Intended Behavior**: Sort an array of product prices in ascending numeric order.
-**Issue Type**: Misuse of data types or libraries.
-**Notes**: `Array.prototype.sort()` without a comparator function sorts elements as strings lexicographically, producing `[100, 1000, 15, 20, 5]`.
+## Bug 5 – bug5.c
+**Intended Behavior**: Determine whether a given year is a leap year.  
+**Issue Type**: Logical error.  
+**Notes**: The condition only checks `year % 4 == 0` and omits the Gregorian century rules (`year % 100 != 0 || year % 400 == 0`), so `1900` is incorrectly flagged as a leap year.
