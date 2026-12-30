@@ -1,13 +1,18 @@
-#include <stdio.h>
-
-int main(void) {
-    int scores[5] = {10, 20, 30, 40, 50};
-    int sum = 0;
-
-    for (int i = 0; i <= 5; i++) {
-        sum += scores[i];
+// Sort an array of numbers in ascending order and return the median
+function getMedian(numbers) {
+    if (numbers.length === 0) {
+        return null;
     }
 
-    printf("Total sum: %d\n", sum);
-    return 0;
+    // Bug: Array.prototype.sort() sorts elements as strings by default (e.g. 10 comes before 2)
+    const sorted = [...numbers].sort();
+    const mid = Math.floor(sorted.length / 2);
+
+    if (sorted.length % 2 === 0) {
+        return (sorted[mid - 1] + sorted[mid]) / 2;
+    }
+    return sorted[mid];
 }
+
+const values = [10, 2, 35, 4, 18];
+console.log("Median:", getMedian(values));
