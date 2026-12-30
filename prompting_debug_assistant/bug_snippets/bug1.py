@@ -3,9 +3,8 @@ def get_last_n_items(items, n):
     if n <= 0:
         return []
     result = []
-    # Bug: stops one index too early / skips the first element when n == len(items)
-    start_index = len(items) - n
-    for i in range(start_index + 1, len(items)):
+    start_index = max(0, len(items) - n)
+    for i in range(start_index, len(items)):
         result.append(items[i])
     return result
 
