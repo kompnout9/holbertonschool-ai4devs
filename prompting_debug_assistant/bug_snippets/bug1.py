@@ -1,12 +1,16 @@
-def calculate_discount(price, discount_percent):
-    if price < 0 or discount_percent < 0:
-        return 0
-    if discount_percent > 100
-        return 0
+def get_last_n_items(items, n):
+    """Return the last n items of a list."""
+    if n <= 0:
+        return []
+    result = []
+    # Bug: stops one index too early / skips the first element when n == len(items)
+    start_index = len(items) - n
+    for i in range(start_index + 1, len(items)):
+        result.append(items[i])
+    return result
 
-    discount = price * (discount_percent / 100)
-    final_price = price - discount
-    return round(final_price, 2)
 
-
-print(calculate_discount(100, 15))
+if __name__ == "__main__":
+    sample = ["a", "b", "c", "d", "e"]
+    print("Last 3:", get_last_n_items(sample, 3))
+    print("Last 5:", get_last_n_items(sample, 5))
